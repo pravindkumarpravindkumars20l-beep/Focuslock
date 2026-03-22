@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark base -->
+    <color name="bg">#0A0A0F</color>
+    <color name="surface">#12121C</color>
+    <color name="surface_variant">#1C1C28</color>
+    <color name="border">#1E1E2E</color>
+
+    <!-- Accent -->
+    <color name="accent">#E63946</color>
+    <color name="accent_dark">#B71C1C</color>
+    <color name="accent_light">#FF6B6B</color>
+    <color name="accent_orange">#FF6B35</color>
+
+    <!-- Text -->
+    <color name="text_primary">#E8E8F0</color>
+    <color name="text_secondary">#8888A0</color>
+    <color name="text_dim">#444460</color>
+
+    <!-- Status -->
+    <color name="green">#39D353</color>
+    <color name="yellow">#FFC107</color>
+
+    <!-- Material design required -->
+    <color name="colorPrimary">#E63946</color>
+    <color name="colorPrimaryVariant">#B71C1C</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorSecondary">#FF6B35</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorBackground">#0A0A0F</color>
+    <color name="colorSurface">#12121C</color>
+    <color name="colorOnBackground">#E8E8F0</color>
+    <color name="colorOnSurface">#E8E8F0</color>
+    <color name="colorError">#E63946</color>
+</resources>

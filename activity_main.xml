@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ── Header ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔒 FOCUSLOCK"
+                android:textColor="@color/accent"
+                android:textSize="11sp"
+                android:letterSpacing="0.3"
+                android:fontFamily="monospace"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lock In. Zero Distractions."
+                android:textColor="@color/text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:paddingTop="4dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="One session. No escape."
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:paddingTop="4dp"/>
+        </LinearLayout>
+
+        <!-- ── Mode Tabs ── -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tab_mode"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/surface"
+            app:tabTextColor="@color/text_secondary"
+            app:tabSelectedTextColor="@color/accent"
+            app:tabIndicatorColor="@color/accent"
+            app:tabIndicatorHeight="2dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- ══ FIXED MODE LAYOUT ══ -->
+        <LinearLayout
+            android:id="@+id/layout_fixed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SET DURATION"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.15"
+                        android:fontFamily="monospace"
+                        android:paddingBottom="16dp"/>
+
+                    <!-- Years / Months / Days row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_years"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textColor="@color/text_primary"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="YEARS" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:letterSpacing="0.1" android:fontFamily="monospace"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_months"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="MONTHS" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:letterSpacing="0.1" android:fontFamily="monospace"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_days"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="DAYS" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:letterSpacing="0.1" android:fontFamily="monospace"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/border" android:layout_marginVertical="12dp"/>
+
+                    <!-- Hours / Minutes row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_hours"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="HOURS" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:letterSpacing="0.1" android:fontFamily="monospace"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_minutes"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="MINUTES" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:letterSpacing="0.1" android:fontFamily="monospace"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/border" android:layout_marginVertical="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tv_end_preview"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ends: —"
+                        android:textColor="@color/accent"
+                        android:textSize="12sp"
+                        android:fontFamily="monospace"
+                        android:layout_gravity="center"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- ══ RECURRING MODE LAYOUT ══ -->
+        <LinearLayout
+            android:id="@+id/layout_recurring"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="DAILY WINDOW" android:textColor="@color/text_secondary"
+                        android:textSize="10sp" android:letterSpacing="0.15"
+                        android:fontFamily="monospace" android:paddingBottom="12dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center">
+
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="START" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.1"/>
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:orientation="horizontal" android:gravity="center_vertical">
+                                <NumberPicker android:id="@+id/np_r_start_h"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text=":" android:textColor="@color/accent" android:textSize="20sp" android:textStyle="bold"/>
+                                <NumberPicker android:id="@+id/np_r_start_m"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="→" android:textColor="@color/accent"
+                            android:textSize="20sp" android:layout_marginHorizontal="16dp"/>
+
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="END" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.1"/>
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:orientation="horizontal" android:gravity="center_vertical">
+                                <NumberPicker android:id="@+id/np_r_end_h"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text=":" android:textColor="@color/accent" android:textSize="20sp" android:textStyle="bold"/>
+                                <NumberPicker android:id="@+id/np_r_end_m"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/border" android:layout_marginVertical="12dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="REPEAT UNTIL" android:textColor="@color/text_secondary"
+                        android:textSize="10sp" android:letterSpacing="0.15"
+                        android:fontFamily="monospace" android:paddingBottom="8dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_r_years"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="YEARS" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:fontFamily="monospace"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_r_months"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="MONTHS" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:fontFamily="monospace"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <NumberPicker android:id="@+id/np_r_days"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="DAYS" android:textColor="@color/text_dim"
+                                android:textSize="9sp" android:fontFamily="monospace"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/border" android:layout_marginVertical="12dp"/>
+
+                    <TextView android:id="@+id/tv_recurr_preview"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/accent" android:textSize="12sp"
+                        android:fontFamily="monospace" android:layout_gravity="center"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- ── Allowed Apps ── -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="ALLOWED APPS (max 5)"
+                        android:textColor="@color/text_secondary" android:textSize="10sp"
+                        android:letterSpacing="0.15" android:fontFamily="monospace"/>
+                    <TextView android:id="@+id/tv_app_count"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0 / 5" android:textColor="@color/accent"
+                        android:textSize="11sp" android:fontFamily="monospace"/>
+                </LinearLayout>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/cg_allowed_apps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_pick_apps"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:text="+ SELECT APPS"
+                    android:textSize="12sp"
+                    android:letterSpacing="0.1"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    app:strokeColor="@color/border"
+                    android:textColor="@color/text_secondary"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Emergency Password ── -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="EMERGENCY PASSWORD  (optional)"
+                    android:textColor="@color/text_secondary" android:textSize="10sp"
+                    android:letterSpacing="0.15" android:fontFamily="monospace"
+                    android:paddingBottom="10dp"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="@color/border"
+                    app:hintTextColor="@color/text_dim">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:hint="Leave blank = long press (10s) only"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Activate Button ── -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_activate"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🔒  ACTIVATE FOCUS MODE"
+            android:textSize="14sp"
+            android:letterSpacing="0.08"
+            android:textStyle="bold"
+            app:backgroundTint="@color/accent"
+            android:textColor="@color/colorOnPrimary"
+            app:cornerRadius="8dp"
+            android:layout_marginBottom="32dp"/>
+
+    </LinearLayout>
+</ScrollView>

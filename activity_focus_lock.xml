@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <!-- Main content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Status bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="● FOCUS LOCKED"
+                android:textColor="@color/accent"
+                android:textSize="10sp"
+                android:letterSpacing="0.15"
+                android:fontFamily="monospace"/>
+
+            <TextView
+                android:id="@+id/tv_clock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00:00"
+                android:textColor="@color/text_dim"
+                android:textSize="11sp"
+                android:fontFamily="monospace"/>
+
+            <TextView
+                android:id="@+id/tv_mode_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SESSION ACTIVE"
+                android:textColor="@color/text_dim"
+                android:textSize="9sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.1"
+                android:layout_marginStart="16dp"/>
+        </LinearLayout>
+
+        <!-- Timer ring -->
+        <FrameLayout
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progress_ring"
+                android:layout_width="260dp"
+                android:layout_height="260dp"
+                android:layout_gravity="center"
+                app:indicatorColor="@color/accent"
+                app:trackColor="@color/surface_variant"
+                app:indicatorSize="260dp"
+                app:trackThickness="6dp"
+                android:indeterminate="false"
+                android:max="1000"
+                android:progress="0"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/tv_timer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00:00"
+                    android:textColor="@color/text_primary"
+                    android:textSize="42sp"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="-0.02"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="REMAINING"
+                    android:textColor="@color/text_dim"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.2"
+                    android:paddingTop="4dp"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Motivational text -->
+        <TextView
+            android:id="@+id/tv_motivation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LOCK IN. LEVEL UP."
+            android:textColor="@color/accent"
+            android:textSize="11sp"
+            android:letterSpacing="0.2"
+            android:fontFamily="monospace"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="60dp"
+            android:layout_height="1dp"
+            android:background="@color/border"
+            android:layout_marginVertical="16dp"/>
+
+        <!-- Allowed apps label -->
+        <TextView
+            android:id="@+id/tv_allowed_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ALLOWED APPS"
+            android:textColor="@color/text_dim"
+            android:textSize="9sp"
+            android:letterSpacing="0.15"
+            android:fontFamily="monospace"
+            android:paddingBottom="12dp"/>
+
+        <!-- Allowed app icons (horizontal scroll) -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/ll_allowed_apps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:gravity="center_vertical"/>
+        </HorizontalScrollView>
+
+        <!-- Spacer -->
+        <View android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <!-- Emergency button area -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingBottom="32dp">
+
+            <!-- Press bar behind button -->
+            <FrameLayout
+                android:layout_width="220dp"
+                android:layout_height="44dp">
+
+                <!-- bar fill -->
+                <View
+                    android:id="@+id/view_press_bar"
+                    android:layout_width="220dp"
+                    android:layout_height="44dp"
+                    android:background="@color/accent_dark"
+                    android:scaleX="0"
+                    android:transformPivotX="0"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_emergency"
+                    android:layout_width="220dp"
+                    android:layout_height="44dp"
+                    android:text="◉  EMERGENCY EXIT"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.08"
+                    android:textColor="@color/text_secondary"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    app:strokeColor="@color/border"
+                    app:strokeWidth="1dp"
+                    app:cornerRadius="4dp"
+                    android:background="@android:color/transparent"/>
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HOLD 10 SECONDS · OR USE PASSWORD"
+                android:textColor="@color/text_dim"
+                android:textSize="9sp"
+                android:letterSpacing="0.1"
+                android:fontFamily="monospace"
+                android:paddingTop="8dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</FrameLayout>
